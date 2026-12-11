@@ -1,0 +1,109 @@
+{
+  "name": "canvas",
+  "version": "1.2.0",
+  "description": "Canvas: a free whiteboard for online classes and notes, with WYSIWYG PDF export. Developed by Fardin Hossain.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "app": "vite build && electron .",
+    "dist:win": "vite build && electron-builder --win",
+    "dist:mac": "vite build && electron-builder --mac",
+    "dist:linux": "vite build && electron-builder --linux",
+    "dist:win-portable": "vite build && electron-builder --win portable",
+    "server": "node server/index.mjs",
+    "start": "node server/index.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/noto-sans": "^5.3.1",
+    "@fontsource/noto-sans-bengali": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "mathjax-full": "^3.2.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "perfect-freehand": "^1.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "zustand": "^5.1.0"
+  },
+  "private": true,
+  "type": "module",
+  "productName": "Canvas",
+  "author": {
+    "name": "Fardin Hossain"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.fardinhossain.canvas",
+    "productName": "Canvas",
+    "copyright": "Developed by Fardin Hossain",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Canvas",
+      "artifactName": "Canvas-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "artifactName": "Canvas-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "artifactName": "Canvas-${version}-${arch}.${ext}"
+    },
+    "publish": null,
+    "portable": {
+      "artifactName": "Canvas-Portable-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "desktopName": "canvas.desktop"
+}

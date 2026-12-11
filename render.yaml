@@ -1,0 +1,12 @@
+# One-click free hosting on Render (https://render.com): New + > Blueprint > pick your repo.
+services:
+  - type: web
+    name: canvas-class
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server/index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_STUDENTS
+        value: "3"
